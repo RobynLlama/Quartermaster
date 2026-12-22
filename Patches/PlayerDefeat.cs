@@ -1,5 +1,6 @@
 using HarmonyLib;
 using Quartermaster.Systems;
+using UnityEngine.SceneManagement;
 
 namespace Quartermaster.Patches;
 
@@ -12,8 +13,9 @@ internal static class PlayerDefeatPatches
 
     if (VitalitySystem.IsDeathPermanent())
     {
-      LogInfo("Player died");
-      QuickTextUI.Instance.SetHeadlineText("You died!");
+      LogInfo("Player is permanently dead, quit");
+      SceneManager.LoadScene("StartMenu");
+      return;
     }
 
     //Player needed hospital treatment to survive and loses between
