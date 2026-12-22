@@ -5,9 +5,31 @@ namespace Quartermaster.Patches;
 
 internal static class PlayerConsumptionPatches
 {
+  #region Positive
   [HarmonyPatch(typeof(JankyBar), nameof(JankyBar.JankyBarEatingDone)), HarmonyPostfix]
   internal static void ConsumeJankyBar()
   {
-    VitalitySystem.VitalityBonus(1);
+    //50% chance the power of Janky Bar invigorates you
+    VitalitySystem.RandomVitalityChange(1, 500);
   }
+
+  [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.DrinkWaterFromCantina)), HarmonyPrefix]
+  internal static void DrinkWater()
+  {
+    //no water, drink would fail
+    if (RationsManager.Instance.CantinaWaterPct < 10f)
+      return;
+
+    //we're not actually thirsty so no vitality
+    if (RationsManager.Instance.HydrationPct > 0.75f)
+      return;
+
+    //gain vitality 12.5% of the time
+    VitalitySystem.RandomVitalityChange(1);
+  }
+  #endregion
+
+  #region Negative
+
+  #endregion
 }
