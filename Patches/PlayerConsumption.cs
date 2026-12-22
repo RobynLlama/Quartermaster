@@ -30,6 +30,12 @@ internal static class PlayerConsumptionPatches
   #endregion
 
   #region Negative
-
+  [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.SmokeCigarettes))]
+  internal static void SmokeCig()
+  {
+    //0.25*0.125 ~3.1% or approx 3226 cigarettes to drain vitality completely
+    if (VitalitySystem.RandomVitalityChange(-2, 250))
+      VitalitySystem.RandomDamageMaxVitality(125);
+  }
   #endregion
 }
