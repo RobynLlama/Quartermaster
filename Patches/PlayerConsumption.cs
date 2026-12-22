@@ -53,5 +53,13 @@ internal static class PlayerConsumptionPatches
     if (VitalitySystem.RandomVitalityChange(-2, 275))
       VitalitySystem.RandomDamageMaxVitality(500);
   }
+
+  [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.SyringeEffects)), HarmonyPostfix]
+  internal static void TakeMorphine()
+  {
+    //1455 injections on average
+    if (VitalitySystem.RandomVitalityChange(-2, 25))
+      VitalitySystem.RandomDamageMaxVitality(275);
+  }
   #endregion
 }
