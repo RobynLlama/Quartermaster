@@ -34,6 +34,17 @@ public static partial class VitalitySystem
     ClampVitality();
   }
 
+  public static bool RandomDamageMaxVitality(int permille)
+  {
+    if (Random.Shared.Next(1000) < permille)
+    {
+      DamageMaxVitality();
+      return true;
+    }
+
+    return false;
+  }
+
   public static void DamageMaxVitality()
   {
     MaxVitalityStat -= 1;
