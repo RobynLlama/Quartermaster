@@ -21,19 +21,23 @@ internal static class PlayerConsumptionPatches
     if (RationsManager.Instance.CantinaWaterPct < 10f)
       return;
 
-    //we're not actually thirsty so no vitality
-    if (RationsManager.Instance.HydrationPct > 0.75f)
+    //marginal vitality gain if we're not thirsty enough
+    if (RationsManager.Instance.HydrationPct > 0.76f)
+    {
+      VitalitySystem.RandomVitalityChange(1);
       return;
+    }
 
-    //gain vitality 25% of the time
-    VitalitySystem.RandomVitalityChange(1, 250);
+
+    VitalitySystem.VitalityChange(1);
+    VitalitySystem.RandomVitalityChange(1);
   }
 
   [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.EatingCompleted)), HarmonyPrefix]
   internal static void EatCookedMeat()
   {
     //only gain vitality if hungry
-    if (PlayerStats.Instance.Hunger > 0.66f)
+    if (PlayerStats.Instance.Hunger < 0.32f)
       return;
 
     VitalitySystem.VitalityChange(1);
@@ -47,9 +51,13 @@ internal static class PlayerConsumptionPatches
     if (PlayerMotor.Instance.Rations == 0)
       return;
 
-    //only gain vitality if hungry
-    if (PlayerStats.Instance.Hunger > 0.66f)
+    //only gain marginal vitality if not hungry
+    if (PlayerStats.Instance.Hunger < 0.32f)
+    {
+      VitalitySystem.RandomVitalityChange(1, 180);
       return;
+    }
+
 
     VitalitySystem.VitalityChange(1);
     VitalitySystem.RandomVitalityChange(1, 180);
@@ -59,7 +67,7 @@ internal static class PlayerConsumptionPatches
   internal static void EatVendorFood()
   {
     //only gain vitality if hungry
-    if (PlayerStats.Instance.Hunger > 0.66f)
+    if (PlayerStats.Instance.Hunger < 0.32f)
       return;
 
     VitalitySystem.VitalityChange(1);
