@@ -24,8 +24,45 @@ internal static class PlayerConsumptionPatches
     if (RationsManager.Instance.HydrationPct > 0.75f)
       return;
 
-    //gain vitality 12.5% of the time
-    VitalitySystem.RandomVitalityChange(1);
+    //gain vitality 25% of the time
+    VitalitySystem.RandomVitalityChange(1, 250);
+  }
+
+  [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.EatingCompleted)), HarmonyPrefix]
+  internal static void EatCookedMeat()
+  {
+    //only gain vitality if hungry
+    if (PlayerStats.Instance.Hunger > 0.66f)
+      return;
+
+    VitalitySystem.VitalityChange(1);
+    VitalitySystem.RandomVitalityChange(1, 450);
+  }
+
+  [HarmonyPatch(typeof(PlayerMotor), nameof(PlayerMotor.RationEat)), HarmonyPrefix]
+  internal static void EatRation()
+  {
+    //no rations
+    if (PlayerMotor.Instance.Rations == 0)
+      return;
+
+    //only gain vitality if hungry
+    if (PlayerStats.Instance.Hunger > 0.66f)
+      return;
+
+    VitalitySystem.VitalityChange(1);
+    VitalitySystem.RandomVitalityChange(1, 180);
+  }
+
+  [HarmonyPatch(typeof(PlayerMotor), nameof(PlayerMotor.EatFoodComplete)), HarmonyPrefix]
+  internal static void EatVendorFood()
+  {
+    //only gain vitality if hungry
+    if (PlayerStats.Instance.Hunger > 0.66f)
+      return;
+
+    VitalitySystem.VitalityChange(1);
+    VitalitySystem.RandomVitalityChange(1, 575);
   }
   #endregion
 
