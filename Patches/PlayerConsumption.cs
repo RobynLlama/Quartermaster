@@ -61,5 +61,17 @@ internal static class PlayerConsumptionPatches
     if (VitalitySystem.RandomVitalityChange(-2, 25))
       VitalitySystem.RandomDamageMaxVitality(275);
   }
+
+  [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.ODSleepFadeFromBlack)), HarmonyPrefix]
+  internal static void Overdose()
+  {
+    if (!RationsManager.Instance.Overdosing)
+      return;
+
+    //overdosing is very bad for you
+    VitalitySystem.VitalityChange(-5);
+    VitalitySystem.DamageMaxVitality();
+    VitalitySystem.RandomDamageMaxVitality(250);
+  }
   #endregion
 }
