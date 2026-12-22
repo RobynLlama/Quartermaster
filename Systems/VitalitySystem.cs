@@ -10,24 +10,29 @@ public static partial class VitalitySystem
   internal static void ClampVitality() =>
     VitalityStat = Math.Clamp(VitalityStat, 0, MaxVitalityStat);
 
-  public static void VitalityBonus(int amt)
+  public static void RandomVitalityChange(int amt, int permille = 125)
   {
-    VitalityStat += amt;
-    QuickTextUI.Instance.SetText("Vitality+");
-    ClampVitality();
+    if (Random.Shared.Next(1000) < permille)
+      VitalityChange(amt);
   }
 
-  public static void VitalityPenalty(int amt)
+  public static void VitalityChange(int amt)
   {
-    VitalityStat -= amt;
-    QuickTextUI.Instance.SetText("Vitality-");
+    if (amt == 0)
+      return;
+
+    VitalityStat += amt;
+    if (amt > 0)
+      SkillsUI.Instance.SkillGainDisplay("Vitality+");
+    else
+      SkillsUI.Instance.SkillGainDisplay("Vitality-");
     ClampVitality();
   }
 
   public static void DamageMaxVitality()
   {
     MaxVitalityStat -= 1;
-    QuickTextUI.Instance.SetText("WoundRecovery-");
+    SkillsUI.Instance.SkillGainDisplay("Recovery-");
     ClampVitality();
   }
 
