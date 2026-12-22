@@ -9,6 +9,7 @@ internal static class PlayerConsumptionPatches
   [HarmonyPatch(typeof(JankyBar), nameof(JankyBar.JankyBarEatingDone)), HarmonyPostfix]
   internal static void ConsumeJankyBar()
   {
+    VitalitySystem.VitalityChange(1);
     //50% chance the power of Janky Bar invigorates you
     VitalitySystem.RandomVitalityChange(1, 500);
   }
