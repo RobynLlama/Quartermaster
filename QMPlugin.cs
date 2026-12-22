@@ -23,7 +23,7 @@ public class QuartermasterPlugin : BasePlugin
     patcher.PatchAll(typeof(PlayerConsumptionPatches));
     patcher.PatchAll(typeof(RespawningInventoryPatches));
     patcher.PatchAll(typeof(RationsSubMenuFix));
-    patcher.PatchAll(typeof(UIChanges));
+    patcher.PatchAll(typeof(HealthPanelPatches));
 
     Log.LogInfo($"Applied {patcher.GetPatchedMethods().Count()} patches");
 

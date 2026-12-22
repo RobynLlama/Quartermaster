@@ -1,4 +1,5 @@
 using System;
+using UnityEngine.UI;
 
 namespace Quartermaster.Systems;
 
@@ -6,9 +7,21 @@ public static partial class VitalitySystem
 {
   public static int VitalityStat { get; private set; } = 75;
   public static int MaxVitalityStat { get; private set; } = 100;
+  internal static Text VitalityTextArea;
 
-  internal static void ClampVitality() =>
+  internal static void ClampVitality()
+  {
     VitalityStat = Math.Clamp(VitalityStat, 0, MaxVitalityStat);
+
+    if (VitalityTextArea == null)
+    {
+      LogInfo("Text area is null but ClampVitality() called");
+      return;
+    }
+
+    VitalityTextArea.text = $"Vitality: {GetSurvivalPctString()}";
+  }
+
 
   public static bool RandomVitalityChange(int amt, int permille = 125)
   {
