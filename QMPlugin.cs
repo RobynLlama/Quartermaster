@@ -24,6 +24,7 @@ public class QuartermasterPlugin : BasePlugin
     patcher.PatchAll(typeof(RespawningInventoryPatches));
     patcher.PatchAll(typeof(RationsSubMenuFix));
     patcher.PatchAll(typeof(HealthPanelPatches));
+    patcher.PatchAll(typeof(SaveLoadPatches));
 
     Log.LogInfo($"Applied {patcher.GetPatchedMethods().Count()} patches");
 

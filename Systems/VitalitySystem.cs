@@ -9,6 +9,12 @@ public static partial class VitalitySystem
   public static int MaxVitalityStat { get; private set; } = 100;
   internal static Text VitalityTextArea;
 
+  public static void ResetSystem()
+  {
+    VitalityStat = 75;
+    MaxVitalityStat = 100;
+  }
+
   internal static void ClampVitality()
   {
     VitalityStat = Math.Clamp(VitalityStat, 0, MaxVitalityStat);
