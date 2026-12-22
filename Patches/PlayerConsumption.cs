@@ -45,5 +45,13 @@ internal static class PlayerConsumptionPatches
     if (VitalitySystem.RandomVitalityChange(-1, 125))
       VitalitySystem.RandomDamageMaxVitality(125);
   }
+
+  [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.KetamoanEffectOver)), HarmonyPostfix]
+  internal static void TakeK()
+  {
+    //about 728 K pills will do you
+    if (VitalitySystem.RandomVitalityChange(-2, 275))
+      VitalitySystem.RandomDamageMaxVitality(500);
+  }
   #endregion
 }
