@@ -10,8 +10,8 @@ internal static class PlayerConsumptionPatches
   internal static void ConsumeJankyBar()
   {
     VitalitySystem.VitalityChange(1);
-    //50% chance the power of Janky Bar invigorates you
-    VitalitySystem.RandomVitalityChange(1, 500);
+    //45% chance the power of Janky Bar invigorates you
+    VitalitySystem.RandomVitalityChange(2, 450);
   }
 
   [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.DrinkWaterFromCantina)), HarmonyPrefix]
@@ -104,15 +104,20 @@ internal static class PlayerConsumptionPatches
   internal static void TakeMorphine()
   {
     //1455 injections on average
-    if (VitalitySystem.RandomVitalityChange(-2, 25))
+    if (VitalitySystem.RandomVitalityChange(-2, 250))
       VitalitySystem.RandomDamageMaxVitality(275);
   }
 
   [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.ODSleepFadeFromBlack)), HarmonyPrefix]
-  internal static void Overdose()
+  internal static void SleepOrOverdose()
   {
     if (!RationsManager.Instance.Overdosing)
+    {
+      //sleeping is good for you
+      VitalitySystem.VitalityChange(2);
+      VitalitySystem.RandomVitalityChange(1, 185);
       return;
+    }
 
     //overdosing is very bad for you
     VitalitySystem.VitalityChange(-5);
