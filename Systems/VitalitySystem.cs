@@ -10,10 +10,15 @@ public static partial class VitalitySystem
   internal static void ClampVitality() =>
     VitalityStat = Math.Clamp(VitalityStat, 0, MaxVitalityStat);
 
-  public static void RandomVitalityChange(int amt, int permille = 125)
+  public static bool RandomVitalityChange(int amt, int permille = 125)
   {
     if (Random.Shared.Next(1000) < permille)
+    {
       VitalityChange(amt);
+      return true;
+    }
+
+    return false;
   }
 
   public static void VitalityChange(int amt)
