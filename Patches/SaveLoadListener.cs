@@ -9,7 +9,7 @@ internal static class SaveLoadPatches
   [HarmonyPatch(typeof(StartManager), nameof(StartManager.DelayedClear)), HarmonyPostfix]
   internal static void ClearDataForNewGame()
   {
-    LogInfo("New game clear called");
+    //LogInfo("New game clear called");
     VitalitySystem.ResetSystem();
   }
 
@@ -18,7 +18,7 @@ internal static class SaveLoadPatches
   [HarmonyPostfix]
   internal static void GameIsBeingLoaded()
   {
-    LogInfo("Game is being loaded");
+    //LogInfo("Game is being loaded");
     VitalitySystem.ResetSystem();
   }
 }

@@ -23,7 +23,7 @@ public static partial class LoadoutSystem
     //US Loadout
     if (GameManager.Instance.Faction == 1)
     {
-      LogInfo("Using US loadout");
+      //LogInfo("Using US loadout");
       //KaBar knife
       wm.MeleeWeapon = 2;
       //1911
@@ -38,7 +38,7 @@ public static partial class LoadoutSystem
     //VC loadout
     else
     {
-      LogInfo("Using VC loadout");
+      //LogInfo("Using VC loadout");
       //KaBar knife
       wm.MeleeWeapon = 2;
       //Nagant Revolver

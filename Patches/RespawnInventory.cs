@@ -22,7 +22,7 @@ internal static class RespawningInventoryPatches
   {
     RationsManager.Instance.JankyBars = __state.JankyBars;
     RationSubMenuUI.Instance.UpdateRationsSubMenu();
-    LogInfo($"Keeping player Janky Bars at {__state.JankyBars}");
+    //LogInfo($"Keeping player Janky Bars at {__state.JankyBars}");
   }
 
   #endregion

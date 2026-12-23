@@ -22,7 +22,7 @@ public static partial class VitalitySystem
 
     if (VitalityTextArea == null)
     {
-      LogInfo("Text area is null but ClampVitality() called");
+      //LogInfo("Text area is null but ClampVitality() called");
       return;
     }
 
