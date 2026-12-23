@@ -5,6 +5,14 @@ namespace Quartermaster.Patches;
 
 internal static class SaveLoadPatches
 {
+
+  [HarmonyPatch(typeof(StartManager), nameof(StartManager.DelayedClear)), HarmonyPostfix]
+  internal static void ClearDataForNewGame()
+  {
+    LogInfo("New game clear called");
+    VitalitySystem.ResetSystem();
+  }
+
   [HarmonyPatch(typeof(LoadManager), nameof(LoadManager.LoadGameCSA))]
   [HarmonyPatch(typeof(LoadManager), nameof(LoadManager.LoadGameUnion))]
   [HarmonyPostfix]
