@@ -13,6 +13,7 @@ public static partial class VitalitySystem
   {
     VitalityStat = 75;
     MaxVitalityStat = 100;
+    ClampVitality();
   }
 
   internal static void ClampVitality()
