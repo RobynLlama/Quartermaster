@@ -20,7 +20,7 @@ internal static class PlayerConsumptionPatches
   internal static void DrinkWater()
   {
     //marginal vitality gain if we're not thirsty enough
-    if (RationsManager.Instance.HydrationPct > 0.90f)
+    if (RationsManager.Instance.HydrationPct > 90f)
     {
       QuickTextUI.Instance.SetText("You weren't thirsty");
       VitalitySystem.VitalityChange(2, 10);
