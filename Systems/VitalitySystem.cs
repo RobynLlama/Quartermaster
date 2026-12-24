@@ -5,14 +5,14 @@ namespace Quartermaster.Systems;
 
 public static partial class VitalitySystem
 {
-  public static int VitalityStat { get; private set; } = 75;
-  public static int MaxVitalityStat { get; private set; } = 100;
+  public static int VitalityStat { get; private set; } = 1000;
+  public static int MaxVitalityStat { get; private set; } = 1000;
   internal static Text VitalityTextArea;
 
   public static void ResetSystem()
   {
-    VitalityStat = 75;
-    MaxVitalityStat = 100;
+    VitalityStat = 1000;
+    MaxVitalityStat = 1000;
     ClampVitality();
   }
 
@@ -26,20 +26,24 @@ public static partial class VitalitySystem
       return;
     }
 
-    VitalityTextArea.text = $"Vitality: {GetSurvivalPctString()}";
+    VitalityTextArea.text = $"Vitality: {GetVitalityString()} ({MaxVitalityStat / 1000d:P1})";
   }
 
-
-  public static bool RandomVitalityChange(int amt, int permille = 125)
+  public static string GetVitalityString()
   {
-    if (Random.Shared.Next(1000) < permille)
+    //I LOVE SWITCH EXPRESSIONS
+    return VitalityStat switch
     {
-      VitalityChange(amt);
-      return true;
-    }
-
-    return false;
+      > 800 => "HEALTHY",
+      > 600 => "FINE",
+      > 400 => "UNWELL",
+      > 200 => "RAGGED",
+      _ => "LAST STAND",
+    };
   }
+
+  public static void VitalityChange(int minAmt, int maxAmt) =>
+    VitalityChange(Random.Shared.Next(minAmt, maxAmt));
 
   public static void VitalityChange(int amt)
   {
@@ -54,34 +58,13 @@ public static partial class VitalitySystem
     ClampVitality();
   }
 
-  public static bool RandomDamageMaxVitality(int permille)
-  {
-    if (Random.Shared.Next(1000) < permille)
-    {
-      DamageMaxVitality();
-      return true;
-    }
+  public static void DamageMaxVitality(int minAmt, int maxAmt) =>
+    DamageMaxVitality(Random.Shared.Next(minAmt, maxAmt));
 
-    return false;
-  }
-
-  public static void DamageMaxVitality()
+  public static void DamageMaxVitality(int amt)
   {
-    MaxVitalityStat -= 1;
-    SkillsUI.Instance.SkillGainDisplay("Recovery-");
+    MaxVitalityStat -= amt;
+    SkillsUI.Instance.SkillGainDisplay("MaxVitality-");
     ClampVitality();
-  }
-
-  public static string GetSurvivalPctString()
-  {
-    var permille = ComputeVitalityPermille();
-    return $"{(1000d - permille) / 1000:P1}";
-  }
-
-  public static bool IsDeathPermanent()
-  {
-    var permille = ComputeVitalityPermille();
-    int roll = Random.Shared.Next(1000);
-    return roll < permille;
   }
 }
