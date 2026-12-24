@@ -53,13 +53,8 @@ public static partial class LoadoutSystem
 
   internal static void PlayerResAtHospital()
   {
-    LogInfo("Player has died");
-
-    if (GameManager.Instance.InUSA)
-    {
-      LogInfo("Skipping this run, we're in the US");
+    if (GameManager.Instance.InUSA || GameManager.Instance.InHawaii)
       return;
-    }
 
     Loadout next;
     //US Loadout
