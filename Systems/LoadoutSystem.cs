@@ -4,6 +4,53 @@ namespace Quartermaster.Systems;
 
 public static partial class LoadoutSystem
 {
+  public class Loadout
+  {
+    public readonly string Name;
+    public readonly int MeleeWeapon;
+    public readonly int Sidearm;
+    public readonly int MainWeapon;
+    public readonly int SecondaryWeapon;
+    public readonly int Grenade;
+
+    public Loadout(string name, int melee, int sidearm, int main, int secondary, int grenade)
+    {
+      Name = name;
+      MeleeWeapon = melee;
+      Sidearm = sidearm;
+      MainWeapon = main;
+      SecondaryWeapon = secondary;
+      Grenade = grenade;
+    }
+
+    public Loadout(string name, MeleeWeapon melee, Sidearm sidearm, MainWeapon main, SecondaryWeapon secondary, Grenade grenade)
+    : this(name, (int)melee, (int)sidearm, (int)main, (int)secondary, (int)grenade) { }
+
+    public void Apply()
+    {
+      var wm = WeaponManager.Instance;
+      wm.AllWeaponsUnEquip();
+
+      wm.MeleeWeapon = MeleeWeapon;
+      wm.Sidearm = Sidearm;
+      wm.MainWeapon = MainWeapon;
+      wm.SecondaryWeapon = SecondaryWeapon;
+      wm.HandGrenade = Grenade;
+
+      wm.WeightRecalculation();
+
+      var wUI = WeaponsUI.Instance;
+
+      //This is how the base game does it
+      //instead of calling UpdateAll so there may be side effects
+      wUI.UpdateMelee();
+      wUI.UpdateSidearm();
+      wUI.UpdateMainWeap();
+      wUI.UpdateSecWeap();
+      wUI.UpdateHandGrenade();
+    }
+  }
+
   internal static void PlayerResAtHospital()
   {
     LogInfo("Player has died");
@@ -14,53 +61,15 @@ public static partial class LoadoutSystem
       return;
     }
 
-    //Todo: Whitelist items per faction
-
-    var wm = WeaponManager.Instance;
-
-    QuickTextUI.Instance.SetText("You lost your weapons!");
-    wm.AllWeaponsUnEquip();
+    Loadout next;
     //US Loadout
     if (GameManager.Instance.Faction == 1)
-    {
-      //LogInfo("Using US loadout");
-      //KaBar knife
-      wm.MeleeWeapon = 2;
-      //1911
-      wm.Sidearm = 1;
-      //M16A1
-      wm.MainWeapon = 1;
-      //Grenade Launcher
-      wm.SecondaryWeapon = 1;
-      //Standard Grenades
-      wm.HandGrenade = 1;
-    }
+      next = RandomUSLoadout();
     //VC loadout
     else
-    {
-      //LogInfo("Using VC loadout");
-      //KaBar knife
-      wm.MeleeWeapon = 2;
-      //Nagant Revolver
-      wm.Sidearm = 21;
-      //AK-47
-      wm.MainWeapon = 20;
-      //RPG-2
-      wm.SecondaryWeapon = 23;
-      //Stick Grenades
-      wm.HandGrenade = 20;
-    }
+      next = RandomVCLoadout();
 
-    wm.WeightRecalculation();
-
-    var wUI = WeaponsUI.Instance;
-
-    //This is how the base game does it
-    //instead of calling UpdateAll so there may be side effects
-    wUI.UpdateMelee();
-    wUI.UpdateSidearm();
-    wUI.UpdateMainWeap();
-    wUI.UpdateSecWeap();
-    wUI.UpdateHandGrenade();
+    QuickTextUI.Instance.SetText($"Kit: {next.Name}");
+    next.Apply();
   }
 }
