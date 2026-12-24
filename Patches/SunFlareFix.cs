@@ -8,7 +8,8 @@ internal static class SunFlareFix
   [HarmonyPatch(typeof(PlayerMotor), nameof(PlayerMotor.Awake)), HarmonyPostfix]
   internal static void Begone()
   {
-    Object.Destroy(GameObject.Find("SunFlareParent"));
+    var sun = GameObject.Find("SunFlareParent/SunFlareRotator/SunFlare");
+    Object.Destroy(sun.GetComponent<Light>());
     LogInfo("I have killed the sun");
   }
 }
