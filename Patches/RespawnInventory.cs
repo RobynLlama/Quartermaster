@@ -4,9 +4,21 @@ namespace Quartermaster.Patches;
 
 internal static class RespawningInventoryPatches
 {
-  internal class InventoryStateInfo()
+  internal class InventoryStateInfo
   {
     public readonly int JankyBars = RationsManager.Instance.JankyBars;
+    public readonly int Rations = PlayerMotor.Instance.Rations;
+
+    public void ApplyStateToInventory()
+    {
+      RationsManager.Instance.JankyBars = JankyBars;
+      if (Rations > 0)
+        PlayerMotor.Instance.Rations = Rations;
+      else
+        PlayerMotor.Instance.Rations = 1;
+
+      RationSubMenuUI.Instance.UpdateRationsSubMenu();
+    }
   }
 
   #region Janky Bar
@@ -20,9 +32,7 @@ internal static class RespawningInventoryPatches
   [HarmonyPatch(typeof(WeaponManager), nameof(WeaponManager.RefillAllAmmoOnRespawn)), HarmonyPostfix]
   internal static void RespawnPostfix(ref InventoryStateInfo __state)
   {
-    RationsManager.Instance.JankyBars = __state.JankyBars;
-    RationSubMenuUI.Instance.UpdateRationsSubMenu();
-    //LogInfo($"Keeping player Janky Bars at {__state.JankyBars}");
+    __state.ApplyStateToInventory();
   }
 
   #endregion
