@@ -26,6 +26,7 @@ public class QuartermasterPlugin : BasePlugin
     patcher.PatchAll(typeof(HealthPanelPatches));
     patcher.PatchAll(typeof(SaveLoadPatches));
     patcher.PatchAll(typeof(FlashlightPatches));
+    patcher.PatchAll(typeof(SunFlareFix));
 
     Log.LogInfo($"Applied {patcher.GetPatchedMethods().Count()} patches");
 
