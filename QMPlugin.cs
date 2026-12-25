@@ -27,6 +27,7 @@ public class QuartermasterPlugin : BasePlugin
     patcher.PatchAll(typeof(SaveLoadPatches));
     patcher.PatchAll(typeof(FlashlightPatches));
     patcher.PatchAll(typeof(SunFlareFix));
+    patcher.PatchAll(typeof(SoldierAudioFix));
 
     Log.LogInfo($"Applied {patcher.GetPatchedMethods().Count()} patches");
 
