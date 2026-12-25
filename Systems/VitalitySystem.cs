@@ -48,9 +48,9 @@ public static partial class VitalitySystem
 
   internal static void ChangeSlot()
   {
-    if (GameManager.Instance.ShootingRange)
+    if (GameManager.Instance == null || GameManager.Instance.ShootingRange)
     {
-      LogInfo("Using a temporary Vitality stat for shooting range");
+      LogInfo("Using a temporary Vitality stat");
       ActiveVitalityStat = new();
       return;
     }
