@@ -113,7 +113,7 @@ public static partial class LoadoutSystem
   [
     Sidearm.M1911, Sidearm.M1911, Sidearm.M1911, Sidearm.M1911, Sidearm.M1911,
     Sidearm.NagantRevolver, Sidearm.NagantRevolver, Sidearm.NagantRevolver,
-    Sidearm.Colt_Python, Sidearm.M1911_Commander
+    Sidearm.Colt_Python
   ];
 
   internal static Grenade[] USGrenades =
