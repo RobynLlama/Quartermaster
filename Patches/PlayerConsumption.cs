@@ -35,7 +35,7 @@ internal static class PlayerConsumptionPatches
   {
     //Since you have to hunt for meat its fine to get
     //a little vitality even if you're full
-    if (PlayerStats.Instance.Hunger < 0.10f)
+    if (PlayerStats.Instance.Hunger < 0.05f)
     {
       QuickTextUI.Instance.SetText("You weren't hungry");
       VitalitySystem.VitalityChange(10, 20);
@@ -84,17 +84,38 @@ internal static class PlayerConsumptionPatches
   [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.SmokeCigarettes)), HarmonyPostfix]
   internal static void SmokeCig()
   {
-    VitalitySystem.VitalityChange(-1);
-    if (Utilities.D1000Roll(100))
-      VitalitySystem.DamageMaxVitality(2);
+    if (RationsManager.Instance.SpecialCigarettes > 0)
+    {
+      //smoking special ciggy
+      VitalitySystem.VitalityChange(3, 15);
+      if (Utilities.D1000Roll(100))
+        VitalitySystem.DamageMaxVitality(1);
+    }
+    else
+    {
+      //normal ciggy
+      VitalitySystem.VitalityChange(2, 10);
+      if (Utilities.D1000Roll(100))
+        VitalitySystem.DamageMaxVitality(2);
+    }
+
   }
 
   [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.BeerHydration)), HarmonyPostfix]
   internal static void DrinkBeer()
   {
-    VitalitySystem.VitalityChange(-1);
-    if (Utilities.D1000Roll(100))
-      VitalitySystem.DamageMaxVitality(1);
+    if (HeartBreath.Instance.Beers < 7)
+      VitalitySystem.VitalityChange(5, 7);
+    else
+    {
+      if (Utilities.D1000Roll(450))
+      {
+        QuickTextUI.Instance.SetText("Ugh, that one didn't go down well");
+        VitalitySystem.DamageMaxVitality(2);
+      }
+      else
+        VitalitySystem.VitalityChange(1, 5);
+    }
   }
 
   [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.KetamoanEffectOver)), HarmonyPostfix]
@@ -102,10 +123,10 @@ internal static class PlayerConsumptionPatches
   {
     //K Pills trade max vitality to keep you alive
     VitalitySystem.VitalityChange(50, 100);
-    if (Utilities.D1000Roll(150))
+    if (Utilities.D1000Roll(100))
     {
       QuickTextUI.Instance.SetText("I should be careful with this stuff");
-      VitalitySystem.DamageMaxVitality(5);
+      VitalitySystem.DamageMaxVitality(10);
     }
   }
 
@@ -120,7 +141,7 @@ internal static class PlayerConsumptionPatches
     }
     else
     {
-      VitalitySystem.VitalityChange(10, 20);
+      VitalitySystem.VitalityChange(35, 70);
     }
   }
 
