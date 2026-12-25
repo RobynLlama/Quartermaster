@@ -1,5 +1,6 @@
 using HarmonyLib;
 using Quartermaster.Systems;
+using Quartermaster.Systems.Loadouts;
 using UnityEngine.SceneManagement;
 
 namespace Quartermaster.Patches;
