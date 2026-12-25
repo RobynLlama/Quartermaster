@@ -73,7 +73,11 @@ public static partial class LoadoutSystem
       VCMelee,
       VCSidearms,
       [MainWeapon.Mosin_Nagant, MainWeapon.SVD_Dragunov],
-      [SecondaryWeapon.RPG_2, SecondaryWeapon.RPG_7, SecondaryWeapon.AmmoBox, SecondaryWeapon.Bow],
+      [
+        SecondaryWeapon.RPG_2, SecondaryWeapon.RPG_7,
+        SecondaryWeapon.RPG_2, SecondaryWeapon.RPG_7,
+        SecondaryWeapon.Bow, SecondaryWeapon.TM46_Anti_Tank_Mine
+      ],
       [.. VCGrenades, Grenade.M18_White_Smoke]
     );
 
@@ -83,7 +87,11 @@ public static partial class LoadoutSystem
       VCMelee,
       VCSidearms,
       [MainWeapon.RPD, MainWeapon.RPD, MainWeapon.RPK, MainWeapon.RPK, MainWeapon.DP27, MainWeapon.DP27, MainWeapon.MG_34, MainWeapon.M60],
-      [SecondaryWeapon.RPG_2, SecondaryWeapon.RPG_2, SecondaryWeapon.RPG_7, SecondaryWeapon.RPG_7, SecondaryWeapon.Crossbow, SecondaryWeapon.FuelJerrycan, SecondaryWeapon.FirstAidKit],
+      [
+        SecondaryWeapon.AmmoBox, SecondaryWeapon.AmmoBox,
+        SecondaryWeapon.FuelJerrycan, SecondaryWeapon.FirstAidKit,
+        SecondaryWeapon.Crossbow, SecondaryWeapon.RPG_7
+      ],
       VCGrenades
     );
 
@@ -189,10 +197,9 @@ public static partial class LoadoutSystem
         MainWeapon.PVS2_Starlight, MainWeapon.XM21
       ],
       [
-        SecondaryWeapon.AmmoBox, SecondaryWeapon.AmmoBox,
         SecondaryWeapon.PCR_25_Radio, SecondaryWeapon.PCR_25_Radio,
-        SecondaryWeapon.M79_GrenadeLauncher, SecondaryWeapon.Bow,
-        SecondaryWeapon.M72_LAW
+        SecondaryWeapon.M79_GrenadeLauncher, SecondaryWeapon.M79_GrenadeLauncher,
+        SecondaryWeapon.Bow, SecondaryWeapon.M72_LAW
       ],
       [.. USGrenades, Grenade.M18_White_Smoke]
     );
