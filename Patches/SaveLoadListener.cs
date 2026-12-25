@@ -5,6 +5,12 @@ namespace Quartermaster.Patches;
 
 internal static class SaveLoadPatches
 {
+  [HarmonyPatch(typeof(SaveManager), nameof(SaveManager.SaveToDisk))]
+  [HarmonyPostfix]
+  internal static void SaveGame()
+  {
+    VitalitySystem.Save();
+  }
 
   [HarmonyPatch(typeof(StartManager), nameof(StartManager.DelayedClear)), HarmonyPostfix]
   internal static void ClearDataForNewGame()
@@ -19,6 +25,6 @@ internal static class SaveLoadPatches
   internal static void GameIsBeingLoaded()
   {
     //LogInfo("Game is being loaded");
-    VitalitySystem.ResetSystem();
+    VitalitySystem.ChangeSlot();
   }
 }

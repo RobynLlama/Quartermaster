@@ -5,6 +5,7 @@ using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 using Quartermaster.Patches;
+using Quartermaster.Systems;
 
 namespace Quartermaster;
 
@@ -30,6 +31,7 @@ public class QuartermasterPlugin : BasePlugin
     patcher.PatchAll(typeof(SoldierAudioFix));
 
     Log.LogInfo($"Applied {patcher.GetPatchedMethods().Count()} patches");
+    VitalitySystem.ChangeSlot();
 
     /*
     //Debugging which patches I messed up

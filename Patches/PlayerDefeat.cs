@@ -9,7 +9,7 @@ internal static class PlayerDefeatPatches
   [HarmonyPatch(typeof(HospitalManager), nameof(HospitalManager.DelayedHospitalText)), HarmonyPrefix]
   internal static bool PlayerResAtHospital()
   {
-    if (VitalitySystem.VitalityStat == 0)
+    if (VitalitySystem.IsPlayerDead())
     {
       LogInfo("Player is permanently dead, quit");
       SceneManager.LoadScene("StartMenu");

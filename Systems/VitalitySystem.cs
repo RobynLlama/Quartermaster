@@ -1,24 +1,96 @@
 using System;
+using System.IO;
 using UnityEngine.UI;
 
 namespace Quartermaster.Systems;
 
 public static partial class VitalitySystem
 {
-  public static int VitalityStat { get; private set; } = 1000;
-  public static int MaxVitalityStat { get; private set; } = 1000;
+  static VitalitySystem()
+  {
+    var file = Path.Combine(Path.GetDirectoryName(typeof(VitalitySystem).Assembly.Location), "vitality.save.bin");
+    if (!File.Exists(file))
+    {
+      LogInfo("No save data for Vitality system, skipping load");
+      return;
+    }
+    var fs = new FileStream(file, FileMode.Open);
+    using var reader = new BinaryReader(fs);
+    USVitalityStat.CurrentStat = reader.ReadInt32();
+    USVitalityStat.MaxStat = reader.ReadInt32();
+    VCVitalityStat.CurrentStat = reader.ReadInt32();
+    VCVitalityStat.MaxStat = reader.ReadInt32();
+
+    ActiveVitalityStat = new();
+  }
+
+  private class VitalityStat(int cur = 1000, int max = 1000)
+  {
+    public int CurrentStat = cur;
+    public int MaxStat = max;
+  }
+  private static VitalityStat ActiveVitalityStat;
+  private static VitalityStat USVitalityStat = new();
+  private static VitalityStat VCVitalityStat = new();
   internal static Text VitalityTextArea;
+
+  internal static void Save()
+  {
+    var file = Path.Combine(Path.GetDirectoryName(typeof(VitalitySystem).Assembly.Location), "vitality.save.bin");
+    LogInfo($"Saving Vitality to {file}");
+    var fs = new FileStream(file, FileMode.Create);
+    using var writer = new BinaryWriter(fs);
+    writer.Write(USVitalityStat.CurrentStat);
+    writer.Write(USVitalityStat.MaxStat);
+    writer.Write(VCVitalityStat.CurrentStat);
+    writer.Write(VCVitalityStat.MaxStat);
+  }
+
+  internal static void ChangeSlot()
+  {
+    if (GameManager.Instance.ShootingRange)
+    {
+      LogInfo("Using a temporary Vitality stat for shooting range");
+      ActiveVitalityStat = new();
+      return;
+    }
+
+    if (GameManager.Instance.UnionFaction)
+    {
+      ActiveVitalityStat = VCVitalityStat;
+      LogInfo("Using VC vitality stat");
+    }
+    else
+    {
+      ActiveVitalityStat = USVitalityStat;
+      LogInfo("Using US Vitality stat");
+    }
+
+    //ActiveVitalityStat = GameManager.Instance.UnionFaction ?
+    //VCVitalityStat : USVitalityStat;
+
+    ClampVitality();
+  }
+
+  public static bool IsPlayerDead()
+  {
+    ClampVitality();
+    return ActiveVitalityStat.CurrentStat == 0;
+  }
 
   public static void ResetSystem()
   {
-    VitalityStat = 1000;
-    MaxVitalityStat = 1000;
+    ChangeSlot();
+
+    ActiveVitalityStat.MaxStat = 1000;
+    ActiveVitalityStat.CurrentStat = 950;
+
     ClampVitality();
   }
 
   internal static void ClampVitality()
   {
-    VitalityStat = Math.Clamp(VitalityStat, 0, MaxVitalityStat);
+    ActiveVitalityStat.CurrentStat = Math.Clamp(ActiveVitalityStat.CurrentStat, 0, ActiveVitalityStat.MaxStat);
 
     if (VitalityTextArea == null)
     {
@@ -26,13 +98,13 @@ public static partial class VitalitySystem
       return;
     }
 
-    VitalityTextArea.text = $"Vitality: {GetVitalityString()} ({MaxVitalityStat / 1000d:P1})";
+    VitalityTextArea.text = $"Vitality: {GetVitalityString()} ({ActiveVitalityStat.MaxStat / 1000d:P1})";
   }
 
   public static string GetVitalityString()
   {
     //I LOVE SWITCH EXPRESSIONS
-    return VitalityStat switch
+    return ActiveVitalityStat.CurrentStat switch
     {
       > 800 => "HEALTHY",
       > 600 => "FINE",
@@ -50,7 +122,8 @@ public static partial class VitalitySystem
     if (amt == 0)
       return;
 
-    VitalityStat += amt;
+    ActiveVitalityStat.CurrentStat += amt;
+
     if (amt > 0)
       SkillsUI.Instance.SkillGainDisplay("Vitality+");
     else
@@ -63,7 +136,7 @@ public static partial class VitalitySystem
 
   public static void DamageMaxVitality(int amt)
   {
-    MaxVitalityStat -= amt;
+    ActiveVitalityStat.MaxStat -= amt;
     SkillsUI.Instance.SkillGainDisplay("MaxVitality-");
     ClampVitality();
   }
