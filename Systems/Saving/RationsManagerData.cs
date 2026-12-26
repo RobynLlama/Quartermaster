@@ -1,10 +1,8 @@
-using System.Linq;
 using System.Text.Json.Serialization;
-using Il2CppInterop.Runtime;
 
 namespace Quartermaster.Systems.Saving;
 
-public class RationsManagerDTO : SaveDTO
+public class RationsManagerData : SavedData
 {
   [JsonInclude]
   public float CantinaWaterPCT { get; set; }

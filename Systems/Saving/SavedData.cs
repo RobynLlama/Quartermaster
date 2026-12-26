@@ -3,7 +3,7 @@ namespace Quartermaster.Systems.Saving;
 /// <summary>
 /// The base class for discrete saved game systems
 /// </summary>
-public abstract class SaveDTO
+public abstract class SavedData
 {
   /// <summary>
   /// Update all values to reflect current state or

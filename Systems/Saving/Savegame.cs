@@ -6,9 +6,9 @@ namespace Quartermaster.Systems.Saving;
 public class SaveGame
 {
   [JsonInclude]
-  public RationsManagerDTO RationSave = new();
+  public RationsManagerData RationSave = new();
 
-  private IEnumerable<SaveDTO> EnumerateSave()
+  private IEnumerable<SavedData> EnumerateSave()
   {
     yield return RationSave;
     //..etc
@@ -16,13 +16,13 @@ public class SaveGame
 
   public void Save()
   {
-    foreach (var dto in EnumerateSave())
-      dto.OnSaving();
+    foreach (var data in EnumerateSave())
+      data.OnSaving();
   }
 
   public void Load()
   {
-    foreach (var dto in EnumerateSave())
-      dto.OnLoading();
+    foreach (var data in EnumerateSave())
+      data.OnLoading();
   }
 }
