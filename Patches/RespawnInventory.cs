@@ -21,8 +21,6 @@ internal static class RespawningInventoryPatches
     }
   }
 
-  #region Janky Bar
-
   [HarmonyPatch(typeof(WeaponManager), nameof(WeaponManager.RefillAllAmmoOnRespawn)), HarmonyPrefix]
   internal static void RespawnPrefix(ref InventoryStateInfo __state)
   {
@@ -34,6 +32,4 @@ internal static class RespawningInventoryPatches
   {
     __state.ApplyStateToInventory();
   }
-
-  #endregion
 }
