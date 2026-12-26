@@ -15,4 +15,11 @@ public abstract class SaveDTO
   /// Copy all values out of the DTO into the system
   /// </summary>
   public abstract void OnLoading();
+
+  protected static void CopyManagedToNativeList<T>(Il2CppSystem.Collections.Generic.List<T> list, T[] managedArray)
+  {
+    list.Clear();
+    foreach (var item in managedArray)
+      list.Add(item);
+  }
 }
