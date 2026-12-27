@@ -70,7 +70,7 @@ public class QuartermasterPlugin : BasePlugin
     {
       sb.AppendLine("  Vitality System Overhaul");
       patcher.PatchAll(typeof(VitalitySystemPatches));
-      VitalitySystem.ChangeSlot();
+      VitalitySystem.ResetSystem();
     }
 
     if (QMConfig.EnableLoadoutSystem.Value)
