@@ -33,6 +33,7 @@ public class QuartermasterPlugin : BasePlugin
     patcher.PatchAll(typeof(FireSupportReduction));
     patcher.PatchAll(typeof(PlayerMotorPatches));
     patcher.PatchAll(typeof(JerrycanWaterSupplyPatches));
+    patcher.PatchAll(typeof(WeaponsUITextFix));
 
     Log.LogInfo($"Applied {patcher.GetPatchedMethods().Count()} patches");
     VitalitySystem.ChangeSlot();
