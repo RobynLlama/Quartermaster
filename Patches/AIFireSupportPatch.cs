@@ -73,6 +73,13 @@ internal static class FireSupportReduction
     return false;
   }
 
+  [HarmonyPatch(typeof(AirForceManagerUSA), nameof(AirForceManagerUSA.AirstrikeB52ExecuteAI)), HarmonyPrefix]
+  internal static bool AIRequestB52()
+  {
+    //We're outta B52s
+    return false;
+  }
+
   [HarmonyPatch(typeof(AirForceManagerUSA), nameof(AirForceManagerUSA.RequestDiveBombAirstrikeAI)), HarmonyPostfix]
   internal static void AIRequestDiveBombUS()
   {
