@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using System.Text;
 using BepInEx;
 using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
@@ -12,30 +13,81 @@ namespace Quartermaster;
 public class QuartermasterPlugin : BasePlugin
 {
   internal static ManualLogSource Logger;
+  internal static QuartermasterConfig QMConfig;
   public override void Load()
   {
     Logger = Log;
     Log.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} is loaded!");
+    QMConfig = new(Config);
 
     Harmony patcher = new(MyPluginInfo.PLUGIN_GUID);
+    StringBuilder sb = new("Applied the following items:\n");
 
-    patcher.PatchAll(typeof(PlayerDefeatPatches));
-    patcher.PatchAll(typeof(PlayerConsumptionPatches));
-    patcher.PatchAll(typeof(RespawningInventoryPatches));
-    patcher.PatchAll(typeof(RationsSubMenuFix));
-    patcher.PatchAll(typeof(HealthPanelPatches));
-    patcher.PatchAll(typeof(SaveLoadPatches));
-    patcher.PatchAll(typeof(FlashlightTweak));
-    patcher.PatchAll(typeof(SunFlareTweak));
-    patcher.PatchAll(typeof(SoldierAudioFix));
-    patcher.PatchAll(typeof(VillagerFix));
-    patcher.PatchAll(typeof(AIFireSupportTweak));
-    patcher.PatchAll(typeof(PlayerMotorPatches));
-    patcher.PatchAll(typeof(JerrycanWaterSupplyPatches));
-    patcher.PatchAll(typeof(WeaponsUITextFix));
+    if (QMConfig.EnableFixes.Value)
+    {
+      sb.AppendLine("  Rations Submenu Fix");
+      sb.AppendLine("  Soldier Audio Fix");
+      sb.AppendLine("  Villager Fix");
+      sb.AppendLine("  Weapons UI Text Fix");
+      patcher.PatchAll(typeof(RationsSubMenuFix));
+      patcher.PatchAll(typeof(SoldierAudioFix));
+      patcher.PatchAll(typeof(VillagerFix));
+      patcher.PatchAll(typeof(WeaponsUITextFix));
+    }
 
-    Log.LogInfo($"Applied {patcher.GetPatchedMethods().Count()} patches");
-    VitalitySystem.ChangeSlot();
+    if (QMConfig.EnableAirForceTweak.Value)
+    {
+      sb.AppendLine("  AI FireSupport Tweak & Radio warnings");
+      patcher.PatchAll(typeof(AIFireSupportTweak));
+    }
+
+    if (QMConfig.EnableInventoryTweak.Value)
+    {
+      sb.AppendLine("  Respawning Inventory Tweak");
+      patcher.PatchAll(typeof(RespawningInventoryTweak));
+    }
+
+    if (QMConfig.EnableSunTweak.Value)
+    {
+      sb.AppendLine("  Sun Flare Tweak");
+      patcher.PatchAll(typeof(SunFlareTweak));
+    }
+
+    if (QMConfig.EnableFlashlightTweak.Value)
+    {
+      sb.AppendLine("  US Flashlight Tweak");
+      patcher.PatchAll(typeof(FlashlightTweak));
+    }
+
+    if (QMConfig.EnableCantinaSystem.Value)
+    {
+      sb.AppendLine("  Cantina System Overhaul");
+      patcher.PatchAll(typeof(CantinaSystemPatches));
+      CantinaSystem.ResetSystem();
+    }
+
+    if (QMConfig.EnableVitalitySystem.Value)
+    {
+      sb.AppendLine("  Vitality System Overhaul");
+      patcher.PatchAll(typeof(VitalitySystemPatches));
+      VitalitySystem.ChangeSlot();
+    }
+
+    if (QMConfig.EnableLoadoutSystem.Value)
+    {
+      sb.AppendLine("  Loadout System Overhaul");
+      patcher.PatchAll(typeof(LoadoutSystemPatches));
+    }
+
+    if (QMConfig.EnableSaveSystem.Value)
+    {
+      sb.AppendLine("  Save System Overhaul");
+      patcher.PatchAll(typeof(SaveSystemPatches));
+    }
+
+
+    sb.AppendLine($"\nApplied {patcher.GetPatchedMethods().Count()} patches");
+    LogInfo(sb.ToString());
 
     /*
     //Debugging which patches I messed up
