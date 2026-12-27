@@ -19,7 +19,7 @@ internal class NoSaveSystemPatches
   internal static void GameIsBeingLoaded()
   {
     //reset systems on load since the save system won't do it
-    VitalitySystem.ChangeSlot();
+    VitalitySystem.ResetSystem();
     CantinaSystem.ResetSystem();
   }
 }
