@@ -6,11 +6,17 @@ namespace Quartermaster.Systems.Saving;
 public class SaveGame()
 {
   [JsonInclude]
-  public InventorySaveData Inventory { get; set; } = new();
+  public InventorySaveData InventorySave { get; set; } = new();
+  [JsonInclude]
+  public VitalitySystemSaveData VitalitySave { get; set; } = new();
+  [JsonInclude]
+  public CantinaSystemSaveData CantinaSave { get; set; } = new();
 
   private IEnumerable<SavedData> EnumerateSave()
   {
-    yield return Inventory;
+    yield return InventorySave;
+    yield return VitalitySave;
+    yield return CantinaSave;
     //..etc
   }
 
