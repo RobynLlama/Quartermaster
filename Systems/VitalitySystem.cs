@@ -9,43 +9,18 @@ public static partial class VitalitySystem
 {
   static VitalitySystem()
   {
-    var file = Path.Combine(Path.GetDirectoryName(typeof(VitalitySystem).Assembly.Location), "vitality.save.bin");
-    if (!File.Exists(file))
-    {
-      LogInfo("No save data for Vitality system, skipping load");
-      return;
-    }
-    var fs = new FileStream(file, FileMode.Open);
-    using var reader = new BinaryReader(fs);
-    USVitalityStat.CurrentStat = reader.ReadInt32();
-    USVitalityStat.MaxStat = reader.ReadInt32();
-    VCVitalityStat.CurrentStat = reader.ReadInt32();
-    VCVitalityStat.MaxStat = reader.ReadInt32();
-
     ActiveVitalityStat = new();
   }
 
-  private class VitalityStat(int cur = 1000, int max = 1000)
+  public class VitalityStat(int cur = 1000, int max = 950)
   {
     public int CurrentStat = cur;
     public int MaxStat = max;
   }
   private static VitalityStat ActiveVitalityStat;
-  private static VitalityStat USVitalityStat = new();
-  private static VitalityStat VCVitalityStat = new();
+  public static VitalityStat USVitalityStat { get; private set; } = new();
+  public static VitalityStat VCVitalityStat { get; private set; } = new();
   internal static Text VitalityTextArea;
-
-  internal static void Save()
-  {
-    var file = Path.Combine(Path.GetDirectoryName(typeof(VitalitySystem).Assembly.Location), "vitality.save.bin");
-    LogInfo($"Saving Vitality to {file}");
-    var fs = new FileStream(file, FileMode.Create);
-    using var writer = new BinaryWriter(fs);
-    writer.Write(USVitalityStat.CurrentStat);
-    writer.Write(USVitalityStat.MaxStat);
-    writer.Write(VCVitalityStat.CurrentStat);
-    writer.Write(VCVitalityStat.MaxStat);
-  }
 
   internal static void ChangeSlot()
   {
