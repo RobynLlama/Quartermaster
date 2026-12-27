@@ -84,7 +84,11 @@ public class QuartermasterPlugin : BasePlugin
       sb.AppendLine("  Save System Overhaul");
       patcher.PatchAll(typeof(SaveSystemPatches));
     }
-
+    else
+    {
+      sb.AppendLine("  Basic Reset Patch (No Save System)");
+      patcher.PatchAll(typeof(NoSaveSystemPatches));
+    }
 
     sb.AppendLine($"\nApplied {patcher.GetPatchedMethods().Count()} patches");
     LogInfo(sb.ToString());
