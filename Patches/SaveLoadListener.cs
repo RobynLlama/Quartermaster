@@ -1,5 +1,6 @@
 using HarmonyLib;
 using Quartermaster.Systems;
+using Quartermaster.Systems.Saving;
 
 namespace Quartermaster.Patches;
 
@@ -10,12 +11,14 @@ internal static class SaveLoadPatches
   internal static void SaveGame()
   {
     VitalitySystem.Save();
+    SaveSystem.SaveGameNow();
   }
 
   [HarmonyPatch(typeof(StartManager), nameof(StartManager.DelayedClear)), HarmonyPostfix]
   internal static void ClearDataForNewGame()
   {
     //LogInfo("New game clear called");
+    SaveSystem.NewGame();
     VitalitySystem.ResetSystem();
     CantinaSystem.ResetSystem();
   }
@@ -28,5 +31,6 @@ internal static class SaveLoadPatches
     //LogInfo("Game is being loaded");
     VitalitySystem.ChangeSlot();
     CantinaSystem.ResetSystem();
+    SaveSystem.LoadGameNow();
   }
 }
