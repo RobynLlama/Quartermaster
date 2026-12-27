@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using Quartermaster.Utils;
 using UnityEngine.UI;
 
 namespace Quartermaster.Systems;
@@ -55,7 +56,7 @@ public static partial class VitalitySystem
       return;
     }
 
-    if (GameManager.Instance.UnionFaction)
+    if (Utilities.GetPlayerFaction() == Faction.VIETNAM_REBELS)
     {
       ActiveVitalityStat = VCVitalityStat;
       LogInfo("Using VC vitality stat");
@@ -65,9 +66,6 @@ public static partial class VitalitySystem
       ActiveVitalityStat = USVitalityStat;
       LogInfo("Using US Vitality stat");
     }
-
-    //ActiveVitalityStat = GameManager.Instance.UnionFaction ?
-    //VCVitalityStat : USVitalityStat;
 
     ClampVitality();
   }
