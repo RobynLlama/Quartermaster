@@ -3,14 +3,14 @@ using System.Text.Json.Serialization;
 
 namespace Quartermaster.Systems.Saving;
 
-public class SaveGame
+public class SaveGame()
 {
   [JsonInclude]
-  public RationsManagerData RationSave = new();
+  public InventorySaveData Inventory { get; set; } = new();
 
   private IEnumerable<SavedData> EnumerateSave()
   {
-    yield return RationSave;
+    yield return Inventory;
     //..etc
   }
 
