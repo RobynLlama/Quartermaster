@@ -1,4 +1,3 @@
-using System;
 using HarmonyLib;
 using Quartermaster.Systems.Loadouts;
 using Quartermaster.Utils;

@@ -1,4 +1,3 @@
-using System.Text;
 using HarmonyLib;
 
 namespace Quartermaster.Patches;
