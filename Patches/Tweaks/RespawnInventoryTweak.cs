@@ -2,7 +2,7 @@ using HarmonyLib;
 
 namespace Quartermaster.Patches;
 
-internal static class RespawningInventoryPatches
+internal static class RespawningInventoryTweak
 {
   internal class InventoryStateInfo
   {

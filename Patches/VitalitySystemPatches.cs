@@ -1,12 +1,60 @@
 using HarmonyLib;
 using Quartermaster.Systems;
 using Quartermaster.Utils;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Quartermaster.Patches;
 
-internal static class PlayerConsumptionPatches
+internal static class VitalitySystemPatches
 {
-  #region Positive
+  [HarmonyPatch(typeof(HealthUI), nameof(HealthUI.Awake)), HarmonyPostfix]
+  internal static void VitalityPanelAddon()
+  {
+    var parent = HealthUI.Instance.gameObject.transform.Find("HealthMainUI").gameObject;
+    var textPref = parent.transform.Find("WaterSlider/TextLeft").gameObject;
+    var vitalityPanel = new GameObject("Vitality Panel");
+    vitalityPanel.transform.SetParent(parent.transform, false);
+    vitalityPanel.transform.localPosition = new(0, 160, 0);
+    var textInst = Object.Instantiate(textPref, vitalityPanel.transform);
+    var textItem = textInst.GetComponent<Text>();
+    textItem.rectTransform.sizeDelta = new(450, 30);
+    textItem.rectTransform.pivot = new(0f, 0.5f);
+    textItem.transform.localPosition = new(-280f, -10f, 0f);
+    textItem.text = "Vitality: ";
+    textItem.color = new(1f, 0.66f, 0.68f, 1f);
+    VitalitySystem.VitalityTextArea = textItem;
+    VitalitySystem.ClampVitality();
+  }
+
+  [HarmonyPatch(typeof(HospitalManager), nameof(HospitalManager.DelayedReviveText))]
+  internal static void PlayerResAfield()
+  {
+    //If the player is revived afield then the wounds were not bad enough
+    //to kill, hence why the allies were able to stabilize them so they
+    //never die here but they do take vitality damage
+    VitalitySystem.VitalityChange(-35, -25);
+    VitalitySystem.DamageMaxVitality(10);
+  }
+
+  [HarmonyPatch(typeof(HospitalManager), nameof(HospitalManager.DelayedHospitalText)), HarmonyPrefix]
+  internal static bool PlayerResAtHospital()
+  {
+    if (VitalitySystem.IsPlayerDead())
+    {
+      LogInfo("Player is permanently dead, quit");
+      SceneManager.LoadScene("StartMenu");
+      return false;
+    }
+
+    //Player needed hospital treatment to survive
+    VitalitySystem.VitalityChange(-100, -75);
+    VitalitySystem.DamageMaxVitality(25);
+    return true;
+  }
+
+  #region Consumables
   [HarmonyPatch(typeof(JankyBar), nameof(JankyBar.JankyBarEatingDone)), HarmonyPostfix]
   internal static void ConsumeJankyBar()
   {
@@ -19,12 +67,8 @@ internal static class PlayerConsumptionPatches
   [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.DrinkWaterFromCantina)), HarmonyPrefix]
   internal static void DrinkWaterPre()
   {
-    CantinaSystem.UpdateCantinaPCT();
-
-    if (!CantinaSystem.CanDrinkWater)
+    if (RationsManager.Instance.CantinaWaterPct < 10f)
       return;
-
-    CantinaSystem.DrinkFromCantina();
 
     //marginal vitality gain if we're not thirsty enough
     if (RationsManager.Instance.HydrationPct > 90f)
@@ -92,9 +136,7 @@ internal static class PlayerConsumptionPatches
   {
     VitalitySystem.VitalityChange(25, 50);
   }
-  #endregion
 
-  #region Negative
   [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.SmokeCigarettes)), HarmonyPostfix]
   internal static void SmokeCig()
   {

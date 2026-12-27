@@ -4,7 +4,7 @@ using Quartermaster.Systems.Saving;
 
 namespace Quartermaster.Patches;
 
-internal static class SaveLoadPatches
+internal static class SaveSystemPatches
 {
   [HarmonyPatch(typeof(SaveManager), nameof(SaveManager.SaveToDisk))]
   [HarmonyPostfix]
