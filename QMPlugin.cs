@@ -26,11 +26,11 @@ public class QuartermasterPlugin : BasePlugin
     patcher.PatchAll(typeof(RationsSubMenuFix));
     patcher.PatchAll(typeof(HealthPanelPatches));
     patcher.PatchAll(typeof(SaveLoadPatches));
-    patcher.PatchAll(typeof(FlashlightPatches));
-    patcher.PatchAll(typeof(SunFlareFix));
+    patcher.PatchAll(typeof(FlashlightTweak));
+    patcher.PatchAll(typeof(SunFlareTweak));
     patcher.PatchAll(typeof(SoldierAudioFix));
     patcher.PatchAll(typeof(VillagerFix));
-    patcher.PatchAll(typeof(FireSupportReduction));
+    patcher.PatchAll(typeof(AIFireSupportTweak));
     patcher.PatchAll(typeof(PlayerMotorPatches));
     patcher.PatchAll(typeof(JerrycanWaterSupplyPatches));
     patcher.PatchAll(typeof(WeaponsUITextFix));

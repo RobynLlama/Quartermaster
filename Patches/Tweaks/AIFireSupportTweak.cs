@@ -5,7 +5,7 @@ using Quartermaster.Utils;
 
 namespace Quartermaster.Patches;
 
-internal static class FireSupportReduction
+internal static class AIFireSupportTweak
 {
   public static int AirstrikeTimeMod = 2;
 

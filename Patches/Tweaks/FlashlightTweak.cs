@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Quartermaster.Patches;
 
-internal static class FlashlightPatches
+internal static class FlashlightTweak
 {
   [HarmonyPatch(typeof(WeaponManager), nameof(WeaponManager.Awake)), HarmonyPostfix]
   internal static void FixFlashLight()

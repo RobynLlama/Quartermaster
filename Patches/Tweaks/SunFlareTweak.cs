@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Quartermaster.Patches;
 
-internal static class SunFlareFix
+internal static class SunFlareTweak
 {
   [HarmonyPatch(typeof(PlayerMotor), nameof(PlayerMotor.Awake)), HarmonyPostfix]
   internal static void Begone()
