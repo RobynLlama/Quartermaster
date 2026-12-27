@@ -10,21 +10,6 @@ internal static class WeaponsUITextFix
   [HarmonyPatch(typeof(WeaponsUI), nameof(WeaponsUI.Start)), HarmonyPostfix]
   internal static void FixWeaponsUITextMismatches()
   {
-
-    LogInfo("Doing weapon thing");
-
-    if (WeaponsUI.Instance == null)
-    {
-      LogErr("WeaponsUI is dead");
-      return;
-    }
-
-    if (WeaponsUI.Instance.MainWeaponUI == null)
-    {
-      LogErr("WeaponsUI.MainWeaponUI is dead");
-      return;
-    }
-
     for (int i = 0; i < WeaponsUI.Instance.MainWeaponUI.Count; i++)
     {
       //skip the unarmed item, could probably start at i=1 tbh
