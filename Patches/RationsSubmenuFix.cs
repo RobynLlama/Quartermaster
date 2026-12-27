@@ -1,4 +1,5 @@
 using HarmonyLib;
+using Quartermaster.Systems;
 
 namespace Quartermaster.Patches;
 
@@ -28,5 +29,7 @@ internal static class RationsSubMenuFix
       RationSubMenuUI.Instance.SubMenuTexts[3].text = "None";
       RationSubMenuUI.Instance.SubMenuItemCountTexts[3].text = "0";
     }
+
+    CantinaSystem.UpdateRationsSubMenu();
   }
 }

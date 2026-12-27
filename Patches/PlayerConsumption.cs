@@ -17,8 +17,15 @@ internal static class PlayerConsumptionPatches
   }
 
   [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.DrinkWaterFromCantina)), HarmonyPrefix]
-  internal static void DrinkWater()
+  internal static void DrinkWaterPre()
   {
+    CantinaSystem.UpdateCantinaPCT();
+
+    if (!CantinaSystem.CanDrinkWater)
+      return;
+
+    CantinaSystem.DrinkFromCantina();
+
     //marginal vitality gain if we're not thirsty enough
     if (RationsManager.Instance.HydrationPct > 90f)
     {
@@ -28,6 +35,13 @@ internal static class PlayerConsumptionPatches
     }
 
     VitalitySystem.VitalityChange(10, 25);
+    return;
+  }
+
+  [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.DrinkWaterFromCantina)), HarmonyPostfix]
+  internal static void DrinkWaterPost()
+  {
+    CantinaSystem.UpdateRationsSubMenu();
   }
 
   [HarmonyPatch(typeof(RationsManager), nameof(RationsManager.EatingCompleted)), HarmonyPrefix]

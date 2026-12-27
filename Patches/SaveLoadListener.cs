@@ -17,6 +17,7 @@ internal static class SaveLoadPatches
   {
     //LogInfo("New game clear called");
     VitalitySystem.ResetSystem();
+    CantinaSystem.ResetSystem();
   }
 
   [HarmonyPatch(typeof(LoadManager), nameof(LoadManager.LoadGameCSA))]
@@ -26,5 +27,6 @@ internal static class SaveLoadPatches
   {
     //LogInfo("Game is being loaded");
     VitalitySystem.ChangeSlot();
+    CantinaSystem.ResetSystem();
   }
 }
