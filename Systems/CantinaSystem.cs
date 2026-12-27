@@ -1,8 +1,8 @@
 namespace Quartermaster.Systems;
 
-public static class CantinaSystem
+public static partial class CantinaSystem
 {
-  public static int PlayerWaterStored { get; private set; } = 950;
+  public static int PlayerWaterStored { get; internal set; } = 950;
   public static readonly int PlayerWaterMax = 950;
   public static readonly int DrinkSize = 190;
 
