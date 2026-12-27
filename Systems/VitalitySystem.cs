@@ -104,10 +104,15 @@ public static partial class VitalitySystem
     //I LOVE SWITCH EXPRESSIONS
     return ActiveVitalityStat.CurrentStat switch
     {
+      > 900 => "PRISTINE",
       > 800 => "HEALTHY",
+      > 700 => "STABLE",
       > 600 => "FINE",
+      > 500 => "STRAINED",
       > 400 => "UNWELL",
+      > 300 => "HURTING",
       > 200 => "RAGGED",
+      > 100 => "CRITICAL",
       _ => "LAST STAND",
     };
   }
