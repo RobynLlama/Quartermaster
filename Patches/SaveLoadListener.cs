@@ -29,5 +29,6 @@ internal static class SaveLoadPatches
   {
     //LogInfo("Game is being loaded");
     VitalitySystem.ChangeSlot();
+    SaveSystem.LoadGameNow();
   }
 }

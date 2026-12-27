@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.IO.Compression;
 using System.Text.Json;
@@ -39,5 +40,24 @@ public static class SaveSystem
     FileStream file = new(GetSaveSlot(), FileMode.OpenOrCreate);
     using GZipStream save = new(file, System.IO.Compression.CompressionLevel.Optimal);
     JsonSerializer.Serialize(save, CurrentSave);
+    LogInfo($"Game saved to: {GetSaveSlot()}");
+  }
+
+  public static void LoadGameNow()
+  {
+    try
+    {
+      FileStream file = new(GetSaveSlot(), FileMode.Open);
+      using GZipStream save = new(file, CompressionMode.Decompress);
+      CurrentSave = JsonSerializer.Deserialize<SaveGame>(save);
+    }
+    catch (Exception ex)
+    {
+      LogInfo($"The save does not exist or is invalid, creating a new save\n  ExceptionType: {ex.GetType().Name}");
+      CurrentSave = new();
+      return;
+    }
+
+    CurrentSave.Load();
   }
 }
