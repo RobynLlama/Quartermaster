@@ -96,7 +96,11 @@ public static partial class VitalitySystem
       return;
     }
 
-    VitalityTextArea.text = $"Vitality: {GetVitalityString()} ({ActiveVitalityStat.MaxStat / 1000d:P1})";
+    string full = ActiveVitalityStat.CurrentStat == ActiveVitalityStat.MaxStat
+      ? "*"
+      : string.Empty;
+
+    VitalityTextArea.text = $"Vitality: {GetVitalityString()}{full}";
   }
 
   public static string GetVitalityString()
