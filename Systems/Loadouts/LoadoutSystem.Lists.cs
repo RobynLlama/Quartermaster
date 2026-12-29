@@ -211,7 +211,8 @@ public static partial class LoadoutSystem
         [.. USSidearms],
         [
           MainWeapon.M63, MainWeapon.M63,
-          MainWeapon.PPSh_41
+          MainWeapon.PPSh_41, MainWeapon.PPSh_41,
+          MainWeapon.M63_X, MainWeapon.M63Carbine,
         ],
         [
           SecondaryWeapon.AmmoBox, SecondaryWeapon.AmmoBox,
