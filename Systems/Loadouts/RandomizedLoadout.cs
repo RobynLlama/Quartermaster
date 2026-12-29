@@ -1,18 +1,25 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Quartermaster.Utils;
+using static Quartermaster.Utils.Utilities;
 
 namespace Quartermaster.Systems.Loadouts;
 
 public class RandomizedLoadout : Loadout
 {
-  private readonly int[] MeleeWeapons;
-  private readonly int[] Sidearms;
-  private readonly int[] MainWeapons;
-  private readonly int[] SecondaryWeapons;
-  private readonly int[] Grenades;
+  private readonly WeightedItem<MeleeWeapon>[] MeleeWeapons;
+  private readonly WeightedItem<Sidearm>[] Sidearms;
+  private readonly WeightedItem<MainWeapon>[] MainWeapons;
+  private readonly WeightedItem<SecondaryWeapon>[] SecondaryWeapons;
+  private readonly WeightedItem<Grenade>[] Grenades;
 
-  public RandomizedLoadout(string name, IEnumerable<int> melee, IEnumerable<int> sidearm, IEnumerable<int> main, IEnumerable<int> second, IEnumerable<int> grenade)
+  public RandomizedLoadout(string name,
+  IEnumerable<WeightedItem<MeleeWeapon>> melee,
+  IEnumerable<WeightedItem<Sidearm>> sidearm,
+  IEnumerable<WeightedItem<MainWeapon>> main,
+  IEnumerable<WeightedItem<SecondaryWeapon>> second,
+  IEnumerable<WeightedItem<Grenade>> grenade)
   {
     Name = name;
     MeleeWeapons = [.. melee];
@@ -22,24 +29,12 @@ public class RandomizedLoadout : Loadout
     Grenades = [.. grenade];
   }
 
-  public RandomizedLoadout(string name, IEnumerable<MeleeWeapon> melee, IEnumerable<Sidearm> sidearm, IEnumerable<MainWeapon> main, IEnumerable<SecondaryWeapon> second, IEnumerable<Grenade> grenade)
-  {
-    Name = name;
-    MeleeWeapons = [.. melee.Select(x => (int)x)];
-    Sidearms = [.. sidearm.Select(x => (int)x)];
-    MainWeapons = [.. main.Select(x => (int)x)];
-    SecondaryWeapons = [.. second.Select(x => (int)x)];
-    Grenades = [.. grenade.Select(x => (int)x)];
-  }
-
-  private static int GetRandomFromArray(int[] list)
-    => list[Random.Shared.Next(list.Length)];
   protected override void SetValues(WeaponManager wm)
   {
-    wm.MeleeWeapon = GetRandomFromArray(MeleeWeapons);
-    wm.Sidearm = GetRandomFromArray(Sidearms);
-    wm.MainWeapon = GetRandomFromArray(MainWeapons);
-    wm.SecondaryWeapon = GetRandomFromArray(SecondaryWeapons);
-    wm.HandGrenade = GetRandomFromArray(Grenades);
+    wm.MeleeWeapon = (int)MeleeWeapons.PickOne();
+    wm.Sidearm = (int)Sidearms.PickOne();
+    wm.MainWeapon = (int)MainWeapons.PickOne();
+    wm.SecondaryWeapon = (int)SecondaryWeapons.PickOne();
+    wm.HandGrenade = (int)Grenades.PickOne();
   }
 }
