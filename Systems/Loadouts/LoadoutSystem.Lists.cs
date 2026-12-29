@@ -1,32 +1,33 @@
 using System;
+using Quartermaster.Utils;
 
 namespace Quartermaster.Systems.Loadouts;
 
 public static partial class LoadoutSystem
 {
-  internal static MeleeWeapon[] VCMelee =
+  internal static WeightedItem<MeleeWeapon>[] VCMelee =
   [
-    MeleeWeapon.PaddyKnife, MeleeWeapon.PaddyKnife,
-    MeleeWeapon.Machete, MeleeWeapon.Machete, MeleeWeapon.Machete,
-    MeleeWeapon.Hoe, MeleeWeapon.Hoe,
-    MeleeWeapon.BambooStick,
-    MeleeWeapon.BambooSpear,
-    MeleeWeapon.Hammer
+    new(MeleeWeapon.PaddyKnife, 25),
+    new(MeleeWeapon.Machete, 25),
+    new(MeleeWeapon.Hoe, 20),
+    new(MeleeWeapon.BambooSpear, 12.5),
+    new(MeleeWeapon.BambooStick, 12.5),
+    new(MeleeWeapon.Hammer, 5)
   ];
 
-  internal static Sidearm[] VCSidearms =
+  internal static WeightedItem<Sidearm>[] VCSidearms =
   [
-    Sidearm.NagantRevolver, Sidearm.NagantRevolver,
-    Sidearm.Mauser, Sidearm.Mauser, Sidearm.Mauser,
-    Sidearm.TT33
+    new(Sidearm.NagantRevolver, 38),
+    new(Sidearm.Mauser, 42),
+    new(Sidearm.TT33, 20),
   ];
 
-  internal static Grenade[] VCGrenades =
+  internal static WeightedItem<Grenade>[] VCGrenades =
   [
-    Grenade.Molotov, Grenade.Molotov, Grenade.Molotov,
-    Grenade.StickGrenade, Grenade.StickGrenade, Grenade.StickGrenade,
-    Grenade.Dynamite,
-    Grenade.M18_White_Smoke
+    new(Grenade.Molotov, 45),
+    new(Grenade.StickGrenade, 35),
+    new(Grenade.Dynamite, 10),
+    new(Grenade.M18_White_Smoke, 10),
   ];
 
   internal static Loadout VCInfantry =
@@ -35,11 +36,18 @@ public static partial class LoadoutSystem
       VCMelee,
       VCSidearms,
       [
-        MainWeapon.AK47, MainWeapon.AK47,
-        MainWeapon.MAT_49, MainWeapon.MAT_49,
-        MainWeapon.K50M, MainWeapon.K50M,
-        MainWeapon.AKM, MainWeapon.MP40, MainWeapon.Owen_Gun],
-      [SecondaryWeapon.RPG_7, SecondaryWeapon.RPG_2, SecondaryWeapon.RPG_2, SecondaryWeapon.Bow, SecondaryWeapon.Crossbow],
+        new(MainWeapon.AK47, 30),
+        new(MainWeapon.MAT_49, 30),
+        new(MainWeapon.K50M, 20),
+        new(MainWeapon.AKM, 10),
+        new(MainWeapon.MP40, 10),
+      ],
+      [
+        new(SecondaryWeapon.RPG_2, 40),
+        new(SecondaryWeapon.RPG_7, 25),
+        new(SecondaryWeapon.Bow, 20),
+        new(SecondaryWeapon.Crossbow, 15),
+      ],
       VCGrenades
     );
 
@@ -49,12 +57,15 @@ public static partial class LoadoutSystem
         VCMelee,
         VCSidearms,
         [
-          MainWeapon.Owen_Gun, MainWeapon.AK47,
-          MainWeapon.K50M,
-          MainWeapon.MAT_49, MainWeapon.MAT_49,
-          MainWeapon.MP40, MainWeapon.MP40],
-        [SecondaryWeapon.SA_7_SAM],
-        [.. VCGrenades, Grenade.M18_White_Smoke]
+          new(MainWeapon.AK47, 15),
+          new(MainWeapon.MAT_49, 25),
+          new(MainWeapon.K50M, 25),
+          new(MainWeapon.MP40, 20),
+          new(MainWeapon.SKS, 10),
+          new(MainWeapon.M37_Ithaca, 15)
+        ],
+        [new(SecondaryWeapon.SA_7_SAM, 100)],
+        VCGrenades
       );
 
   internal static Loadout VCRifleman =
@@ -62,8 +73,18 @@ public static partial class LoadoutSystem
         "VC Rifleman",
         VCMelee,
         VCSidearms,
-        [MainWeapon.SKS, MainWeapon.SKS, MainWeapon.MAS_36, MainWeapon.MAS_49],
-        [SecondaryWeapon.RPG_7, SecondaryWeapon.RPG_2, SecondaryWeapon.RPG_2, SecondaryWeapon.Bow, SecondaryWeapon.Crossbow],
+        [
+          new(MainWeapon.SKS, 42),
+          new(MainWeapon.MAS_36, 33),
+          new(MainWeapon.MAS_49, 20),
+          new(MainWeapon.M1_Garand, 5)
+        ],
+        [
+          new(SecondaryWeapon.RPG_2, 40),
+          new(SecondaryWeapon.RPG_7, 25),
+          new(SecondaryWeapon.Bow, 20),
+          new(SecondaryWeapon.Crossbow, 15),
+        ],
         VCGrenades
       );
 
@@ -72,13 +93,22 @@ public static partial class LoadoutSystem
       "VC Sharpshooter",
       VCMelee,
       VCSidearms,
-      [MainWeapon.Mosin_Nagant, MainWeapon.SVD_Dragunov],
       [
-        SecondaryWeapon.RPG_2, SecondaryWeapon.RPG_7,
-        SecondaryWeapon.RPG_2, SecondaryWeapon.RPG_7,
-        SecondaryWeapon.Bow, SecondaryWeapon.TM46_Anti_Tank_Mine
+        //Nearly every VC Sharpshooter holds a mosin
+        new(MainWeapon.Mosin_Nagant, 60),
+        //Dragunovs show up in VC small bunkers / checkpoints a lot
+        new(MainWeapon.SVD_Dragunov, 38),
+        //XM21 rarely shows up in special creates in VC tunnels
+        new(MainWeapon.XM21, 4)
       ],
-      [.. VCGrenades, Grenade.M18_White_Smoke]
+      [
+        new(SecondaryWeapon.RPG_2, 35),
+        new(SecondaryWeapon.RPG_7, 35),
+        new(SecondaryWeapon.Bow, 20),
+        new(SecondaryWeapon.TM46_Anti_Tank_Mine, 5),
+        new(SecondaryWeapon.AT3_Sagger, 5)
+      ],
+      VCGrenades
     );
 
   internal static Loadout VCHeavy =
@@ -86,51 +116,59 @@ public static partial class LoadoutSystem
       "VC Heavy Support",
       VCMelee,
       VCSidearms,
-      [MainWeapon.RPD, MainWeapon.RPD, MainWeapon.RPK, MainWeapon.RPK, MainWeapon.DP27, MainWeapon.DP27, MainWeapon.MG_34, MainWeapon.M60],
       [
-        SecondaryWeapon.AmmoBox, SecondaryWeapon.AmmoBox,
-        SecondaryWeapon.FuelJerrycan, SecondaryWeapon.FirstAidKit,
-        SecondaryWeapon.Crossbow, SecondaryWeapon.RPG_7
+        new(MainWeapon.RPD, 30),
+        new(MainWeapon.RPK, 27.5),
+        new(MainWeapon.DP27, 17.5),
+        new(MainWeapon.K50M_DrumMag, 10),
+        new(MainWeapon.MG_34, 7.5),
+        new(MainWeapon.M63, 7.5)
+      ],
+      [
+        new(SecondaryWeapon.AmmoBox, 30),
+        new(SecondaryWeapon.FuelJerrycan, 15),
+        new(SecondaryWeapon.FirstAidKit, 15),
+        new(SecondaryWeapon.Crossbow, 20),
+        new(SecondaryWeapon.RPG_7, 20),
       ],
       VCGrenades
     );
 
-  public static readonly Loadout[] VCLoadouts = [
-    VCInfantry, VCInfantry, VCInfantry, VCInfantry,
-    VCRifleman, VCRifleman, VCRifleman,
-    VCHeavy, VCHeavy, VCHeavy,
-    VCSharpshooter, VCSharpshooter,
-    new SingleLoadout(
+  public static readonly WeightedItem<Loadout>[] VCLoadouts = [
+    new(VCInfantry, 30),
+    new(VCRifleman, 25),
+    new(VCHeavy, 25),
+    new(VCSharpshooter, 20),
+    new(new SingleLoadout(
       "VC Commando",
       MeleeWeapon.Machete_M1942,
       Sidearm.Nagant_Suppressed,
-      MainWeapon.PPSh_41,
+      MainWeapon.M2A17_Flamethrower,
       SecondaryWeapon.PCR_25_Radio,
       Grenade.Mk3_HighExplosive
-    )
+      ), 5)
   ];
 
-  internal static MeleeWeapon[] USMelee =
+  internal static WeightedItem<MeleeWeapon>[] USMelee =
   [
-    MeleeWeapon.KaBar, MeleeWeapon.KaBar, MeleeWeapon.KaBar,
-    MeleeWeapon.Machete_M1942, MeleeWeapon.Machete_M1942,
-    MeleeWeapon.KaBar_T2,
+    new(MeleeWeapon.KaBar, 50),
+    new(MeleeWeapon.Machete_M1942, 40),
+    new(MeleeWeapon.KaBar_T2, 10),
   ];
 
-  internal static Sidearm[] USSidearms =
+  internal static WeightedItem<Sidearm>[] USSidearms =
   [
-    Sidearm.M1911, Sidearm.M1911, Sidearm.M1911, Sidearm.M1911, Sidearm.M1911,
-    Sidearm.NagantRevolver, Sidearm.NagantRevolver, Sidearm.NagantRevolver,
-    Sidearm.Colt_Python
+    new(Sidearm.M1911, 60),
+    new(Sidearm.NagantRevolver, 35),
+    new(Sidearm.Colt_Python, 5)
   ];
 
-  internal static Grenade[] USGrenades =
+  internal static WeightedItem<Grenade>[] USGrenades =
   [
-    Grenade.M26A1_Fragmentation, Grenade.M26A1_Fragmentation, Grenade.M26A1_Fragmentation,
-    Grenade.M26A1_Fragmentation, Grenade.M26A1_Fragmentation, Grenade.M26A1_Fragmentation,
-    Grenade.M34_WhitePhosphorous, Grenade.M34_WhitePhosphorous,
-    Grenade.Mk3_HighExplosive, Grenade.Mk3_HighExplosive,
-    Grenade.M18_White_Smoke,
+    new(Grenade.M26A1_Fragmentation, 50),
+    new(Grenade.M34_WhitePhosphorous, 25),
+    new(Grenade.Mk3_HighExplosive, 15),
+    new(Grenade.M18_White_Smoke, 10),
   ];
 
   internal static Loadout USInfantry =
@@ -139,14 +177,17 @@ public static partial class LoadoutSystem
       USMelee,
       USSidearms,
       [
-        MainWeapon.M16A1, MainWeapon.M16A1, MainWeapon.Car_15,
-        MainWeapon.M16A1_XM148,
-        MainWeapon.M1_Carbine, MainWeapon.L1A1
+        new(MainWeapon.M16A1, 35),
+        new(MainWeapon.Car_15, 10),
+        new(MainWeapon.M3A1_GreaseGun, 12.5),
+        new(MainWeapon.M16A1_XM148, 7.5),
+        new(MainWeapon.M1_Carbine, 20),
+        new(MainWeapon.L1A1, 15),
       ],
       [
-        SecondaryWeapon.M79_GrenadeLauncher, SecondaryWeapon.M79_GrenadeLauncher, SecondaryWeapon.M79_GrenadeLauncher,
-        SecondaryWeapon.M72_LAW, SecondaryWeapon.M72_LAW,
-        SecondaryWeapon.Bow
+        new(SecondaryWeapon.M79_GrenadeLauncher, 50),
+        new(SecondaryWeapon.M72_LAW, 30),
+        new(SecondaryWeapon.Bow, 20),
       ],
       USGrenades
     );
@@ -157,14 +198,15 @@ public static partial class LoadoutSystem
       USMelee,
       USSidearms,
       [
-        MainWeapon.M1_Garand, MainWeapon.M1_Garand,
-        MainWeapon.M14, MainWeapon.M14,
-        MainWeapon.MAS_36, MainWeapon.MAS_49
+        new(MainWeapon.M1_Garand, 30),
+        new(MainWeapon.M14, 30),
+        new(MainWeapon.MAS_36, 25),
+        new(MainWeapon.MAS_49, 15),
       ],
       [
-        SecondaryWeapon.M79_GrenadeLauncher, SecondaryWeapon.M79_GrenadeLauncher, SecondaryWeapon.M79_GrenadeLauncher,
-        SecondaryWeapon.M72_LAW,
-        SecondaryWeapon.Bow, SecondaryWeapon.Bow
+        new(SecondaryWeapon.M79_GrenadeLauncher, 50),
+        new(SecondaryWeapon.M72_LAW, 15),
+        new(SecondaryWeapon.Bow, 35),
       ],
       USGrenades
     );
@@ -173,73 +215,77 @@ public static partial class LoadoutSystem
     new RandomizedLoadout(
       "US Anti-Air Troop",
       USMelee,
-      [.. USSidearms, Sidearm.NagantRevolver],
+      USSidearms,
       [
-        MainWeapon.L1A1, MainWeapon.M16A1,
-        MainWeapon.M3A1_GreaseGun,
-        MainWeapon.M1_Carbine, MainWeapon.MAS_49,
-        MainWeapon.M37_Ithaca
+        new(MainWeapon.Owen_Gun, 20),
+        new(MainWeapon.M1_Garand, 17.5),
+        new(MainWeapon.M37_Ithaca, 17.5),
+        new(MainWeapon.L1A1, 15),
+        new(MainWeapon.M16A1, 12.5),
+        new(MainWeapon.M16A1_TapedBarrel, 12.5),
+        new(MainWeapon.M16A1_XM148, 5)
       ],
       [
-        SecondaryWeapon.XM41E2_Redeye
+        new(SecondaryWeapon.XM41E2_Redeye, 100)
       ],
-      [.. USGrenades, Grenade.M18_White_Smoke]
+      USGrenades
     );
 
   internal static Loadout USSharpshooter =
     new RandomizedLoadout(
       "US Sharpshooter",
       USMelee,
-      [.. USSidearms, Sidearm.NagantRevolver],
+      USSidearms,
       [
-        MainWeapon.M40, MainWeapon.M40, MainWeapon.M40,
-        MainWeapon.Winchester_M70, MainWeapon.Winchester_M70,
-        MainWeapon.PVS2_Starlight, MainWeapon.XM21
+        new(MainWeapon.M40, 35),
+        new(MainWeapon.Winchester_M70, 25),
+        new(MainWeapon.PVS2_Starlight, 25),
+        new(MainWeapon.XM21, 15),
       ],
       [
-        SecondaryWeapon.PCR_25_Radio, SecondaryWeapon.PCR_25_Radio,
-        SecondaryWeapon.M79_GrenadeLauncher, SecondaryWeapon.M79_GrenadeLauncher,
-        SecondaryWeapon.Bow, SecondaryWeapon.M72_LAW
+        new(SecondaryWeapon.PCR_25_Radio, 30),
+        new(SecondaryWeapon.M79_GrenadeLauncher, 25),
+        new(SecondaryWeapon.Bow, 15),
+        new(SecondaryWeapon.M18_ClaymoreMine, 15),
+        new(SecondaryWeapon.M72_LAW, 10),
+        new(SecondaryWeapon.M16_AntiPersonnelMine, 5),
       ],
-      [.. USGrenades, Grenade.M18_White_Smoke]
+      USGrenades
     );
 
   internal static Loadout USHeavy =
       new RandomizedLoadout(
         "US Heavy Support",
         USMelee,
-        [.. USSidearms],
+        USSidearms,
         [
-          MainWeapon.M63, MainWeapon.M63,
-          MainWeapon.PPSh_41, MainWeapon.PPSh_41,
-          MainWeapon.M63_X, MainWeapon.M63Carbine,
+          new(MainWeapon.M63, 40),
+          new(MainWeapon.PPSh_41, 40),
+          new(MainWeapon.M63_X, 10),
+          new(MainWeapon.M63Carbine, 10)
         ],
         [
-          SecondaryWeapon.AmmoBox, SecondaryWeapon.AmmoBox,
-          SecondaryWeapon.FuelJerrycan, SecondaryWeapon.FirstAidKit,
-          SecondaryWeapon.PCR_25_Radio, SecondaryWeapon.PCR_25_Radio,
+          new(SecondaryWeapon.AmmoBox, 30),
+          new(SecondaryWeapon.FuelJerrycan, 15),
+          new(SecondaryWeapon.FirstAidKit, 15),
+          new(SecondaryWeapon.M79_GrenadeLauncher, 20),
+          new(SecondaryWeapon.M72_LAW, 20),
         ],
-        [.. USGrenades, Grenade.Mk3_HighExplosive]
+        USGrenades
       );
 
-  public static readonly Loadout[] USLoadouts = [
-    USInfantry, USInfantry, USInfantry, USInfantry,
-    USRifleman, USRifleman, USRifleman,
-    USHeavy, USHeavy, USHeavy,
-    USSharpshooter, USSharpshooter,
-    new SingleLoadout(
+  public static readonly WeightedItem<Loadout>[] USLoadouts = [
+    new(USInfantry, 30),
+    new(USRifleman, 25),
+    new(USHeavy, 25),
+    new(USSharpshooter, 20),
+    new(new SingleLoadout(
       "US Special Forces",
       MeleeWeapon.Sabre,
       Sidearm.M1911_Commander,
       MainWeapon.M37_Ithaca_Riot,
       SecondaryWeapon.M79_ChinaLake,
       Grenade.Mk3_HighExplosive
-    )
-    ];
-
-  public static Loadout RandomVCLoadout()
-    => VCLoadouts[Random.Shared.Next(VCLoadouts.Length)];
-
-  public static Loadout RandomUSLoadout()
-    => USLoadouts[Random.Shared.Next(USLoadouts.Length)];
+    ), 5),
+  ];
 }

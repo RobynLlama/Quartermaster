@@ -1,3 +1,5 @@
+using Quartermaster.Utils;
+
 namespace Quartermaster.Systems.Loadouts;
 
 public static partial class LoadoutSystem
@@ -10,10 +12,10 @@ public static partial class LoadoutSystem
     Loadout next;
     //US Loadout
     if (GameManager.Instance.Faction == 1)
-      next = RandomUSLoadout();
+      next = USLoadouts.PickOne();
     //VC loadout
     else
-      next = RandomVCLoadout();
+      next = VCLoadouts.PickOne();
 
     QuickTextUI.Instance.SetText($"Kit: {next.Name}");
     next.Apply();
