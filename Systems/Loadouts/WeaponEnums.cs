@@ -69,11 +69,11 @@ public enum MainWeapon
   /// </summary>
   XM21,
   /// <summary>
-  /// LMG (Do not use)
+  /// LMG
   /// </summary>
   M63,
   /// <summary>
-  /// (Do not use)
+  /// Stubby M63, smaller mag
   /// </summary>
   M63Carbine,
   /// <summary>
@@ -181,7 +181,7 @@ public enum MainWeapon
   K50M,
   K50M_DrumMag,
   /// <summary>
-  /// M63 extended mag, do not use
+  /// M63 extended mag
   /// </summary>
   M63_X,
 }
