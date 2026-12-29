@@ -6,6 +6,7 @@ using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 using Quartermaster.Patches;
 using Quartermaster.Systems;
+using Quartermaster.Systems.Saving;
 
 namespace Quartermaster;
 
@@ -45,6 +46,7 @@ public class QuartermasterPlugin : BasePlugin
     {
       sb.AppendLine("  Respawning Inventory Tweak");
       patcher.PatchAll(typeof(RespawningInventoryTweak));
+      SaveSystem.AddSavedData<InventorySaveData>();
     }
 
     if (QMConfig.EnableSunTweak.Value)
@@ -64,6 +66,7 @@ public class QuartermasterPlugin : BasePlugin
       sb.AppendLine("  Cantina System Overhaul");
       patcher.PatchAll(typeof(CantinaSystemPatches));
       CantinaSystem.ResetSystem();
+      SaveSystem.AddSavedData<CantinaSystemSaveData>();
     }
 
     if (QMConfig.EnableVitalitySystem.Value)
@@ -71,6 +74,7 @@ public class QuartermasterPlugin : BasePlugin
       sb.AppendLine("  Vitality System Overhaul");
       patcher.PatchAll(typeof(VitalitySystemPatches));
       VitalitySystem.ResetSystem();
+      SaveSystem.AddSavedData<VitalitySystemSaveData>();
     }
 
     if (QMConfig.EnableLoadoutSystem.Value)
