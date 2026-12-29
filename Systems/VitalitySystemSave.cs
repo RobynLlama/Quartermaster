@@ -3,6 +3,7 @@ using Quartermaster.Systems.Saving;
 
 namespace Quartermaster.Systems;
 
+[QuartermasterSaveData("Quartermaster.Vitality")]
 public class VitalitySystemSaveData : SavedData
 {
 
