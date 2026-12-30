@@ -6,11 +6,6 @@ namespace Quartermaster.Systems;
 
 public static partial class VitalitySystem
 {
-  static VitalitySystem()
-  {
-    ActiveVitalityStat = new();
-  }
-
   public class VitalityStat(int cur = 1000, int max = 950)
   {
     public int CurrentStat = cur;
@@ -19,7 +14,12 @@ public static partial class VitalitySystem
   private static VitalityStat ActiveVitalityStat;
   public static VitalityStat USVitalityStat { get; private set; } = new();
   public static VitalityStat VCVitalityStat { get; private set; } = new();
-  internal static Text VitalityTextArea;
+  internal static Text? VitalityTextArea;
+
+  static VitalitySystem()
+  {
+    ActiveVitalityStat = new();
+  }
 
   internal static void ChangeSlot()
   {

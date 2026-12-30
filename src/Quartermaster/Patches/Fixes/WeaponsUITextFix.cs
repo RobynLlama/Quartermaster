@@ -24,7 +24,7 @@ internal static class WeaponsUITextFix
       //The code is so spaghetti there are multiple top level names
       //and multiple second order names mixed and matched
 
-      static Transform DescendFirstStep(Transform parent, bool descendAllowed = false)
+      static Transform? DescendFirstStep(Transform parent, bool descendAllowed = false)
       {
         if (parent.Find("MGTextUI") is Transform child)
           return child;
@@ -45,7 +45,7 @@ internal static class WeaponsUITextFix
         return null;
       }
 
-      static Transform DescendSecondStep(Transform parent)
+      static Transform? DescendSecondStep(Transform parent)
       {
         if (parent.Find("MagazinesLeftText") is Transform child)
           return child;
@@ -58,7 +58,7 @@ internal static class WeaponsUITextFix
       }
 
       Transform firstParent = WeaponsUI.Instance.MainWeaponUI[i].transform;
-      Transform mainUIItem = null;
+      Transform? mainUIItem = null;
 
       if (DescendFirstStep(firstParent, true) is Transform firstChild)
         if (DescendSecondStep(firstChild) is Transform secondChild)

@@ -28,7 +28,10 @@ public static partial class SaveSystem
     }
 
     [JsonConstructor]
-    public SerialDataWrapper() { }
+    public SerialDataWrapper()
+    {
+      ModelKey = "_JSON_";
+    }
   }
 
   public static void AddSavedData<T>() where T : SavedData, new()

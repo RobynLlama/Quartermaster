@@ -13,8 +13,11 @@ namespace Quartermaster;
 [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
 public class QuartermasterPlugin : BasePlugin
 {
-  internal static ManualLogSource Logger;
-  internal static QuartermasterConfig QMConfig;
+  //Not sure if we have analyzers for this yet but these are forgiven
+  //because Load() is the constructor and we have bigger problems if
+  //they are null
+  internal static ManualLogSource Logger = null!;
+  internal static QuartermasterConfig QMConfig = null!;
   public override void Load()
   {
     Logger = Log;

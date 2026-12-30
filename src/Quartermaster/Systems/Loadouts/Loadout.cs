@@ -2,7 +2,7 @@ namespace Quartermaster.Systems.Loadouts;
 
 public abstract class Loadout
 {
-  public string Name { get; protected set; }
+  public abstract string Name { get; protected set; }
   public void Apply()
   {
     var wm = WeaponManager.Instance;

@@ -68,6 +68,13 @@ public static partial class SaveSystem
       FileStream file = new(GetSaveSlot(), FileMode.Open);
       using GZipStream save = new(file, CompressionMode.Decompress);
       var currentSave = JsonSerializer.Deserialize<SaveGame>(save, Options);
+
+      if (currentSave is null)
+      {
+        LogErr("Unable to load the current save file, it may be corrupt");
+        return;
+      }
+
       foreach (var item in currentSave.Data)
       {
         if (HandledTypes.TryGetValue(item.ModelKey, out var handler))

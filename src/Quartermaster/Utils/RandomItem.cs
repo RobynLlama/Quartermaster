@@ -11,7 +11,7 @@ public static partial class Utilities
     ArgumentNullException.ThrowIfNull(items);
 
     double total = 0;
-    T selected = default;
+    T? selected = default;
 
     foreach (var (value, weight) in items)
     {
@@ -25,6 +25,6 @@ public static partial class Utilities
         selected = value;
     }
 
-    return selected;
+    return selected ?? throw new InvalidOperationException("Null return somehow");
   }
 }
