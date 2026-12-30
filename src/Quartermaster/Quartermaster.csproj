@@ -5,7 +5,7 @@
     <AssemblyName>Quartermaster</AssemblyName>
     <Product>Quartermaster</Product>
     <Version>0.1.0</Version>
-    <OutputPath>../artifacts</OutputPath>
+    <OutputPath>../../../artifacts</OutputPath>
   </PropertyGroup>
 
 </Project>
