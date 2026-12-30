@@ -2,6 +2,8 @@ namespace Quartermaster.Systems.Loadouts;
 
 public class SingleLoadout : Loadout
 {
+  public override string Name => LoadoutName;
+  private readonly string LoadoutName;
   private readonly int MeleeWeapon;
   private readonly int Sidearm;
   private readonly int MainWeapon;
@@ -10,7 +12,7 @@ public class SingleLoadout : Loadout
 
   public SingleLoadout(string name, int melee, int sidearm, int main, int secondary, int grenade)
   {
-    Name = name;
+    LoadoutName = name;
     MeleeWeapon = melee;
     Sidearm = sidearm;
     MainWeapon = main;

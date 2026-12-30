@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using Quartermaster.Utils;
 using static Quartermaster.Utils.Utilities;
 
@@ -8,6 +6,8 @@ namespace Quartermaster.Systems.Loadouts;
 
 public class RandomizedLoadout : Loadout
 {
+  public override string Name => LoadoutName;
+  private readonly string LoadoutName;
   private readonly WeightedItem<MeleeWeapon>[] MeleeWeapons;
   private readonly WeightedItem<Sidearm>[] Sidearms;
   private readonly WeightedItem<MainWeapon>[] MainWeapons;
@@ -21,7 +21,7 @@ public class RandomizedLoadout : Loadout
   IEnumerable<WeightedItem<SecondaryWeapon>> second,
   IEnumerable<WeightedItem<Grenade>> grenade)
   {
-    Name = name;
+    LoadoutName = name;
     MeleeWeapons = [.. melee];
     Sidearms = [.. sidearm];
     MainWeapons = [.. main];
