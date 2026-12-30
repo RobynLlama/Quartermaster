@@ -224,3 +224,5 @@ node_modules/
 *.txt
 
 .vscode
+# don't include filled out template
+Config.Build.user.props
